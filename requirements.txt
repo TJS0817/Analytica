@@ -1,0 +1,9 @@
+streamlit
+pandas
+plotly
+langchain
+openpyxl
+python-dotenv
+requests
+reportlab
+python-docx
