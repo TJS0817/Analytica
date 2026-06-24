@@ -1,0 +1,2 @@
+cd C:\Users\joshe\OneDrive\Projects\Analytica
+streamlit run app.py

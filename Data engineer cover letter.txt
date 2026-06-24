@@ -1,0 +1,21 @@
+Dear Hiring Manager,
+
+As a Computer Science graduate specializing in Data Science from the University of Wollongong Malaysia, I am writing to apply for a technical role within Lenovo’s AI and Data divisions. Lenovo’s reputation for integrating "AI for All" into hardware and enterprise solutions resonates with my experience in building local-first, privacy-conscious intelligent systems.
+
+I hold professional certifications from Microsoft, Google, and IBM, and I have a proven track record of developing end-to-end applications that bridge the gap between raw data and actionable intelligence. My technical toolkit includes Python, SQL, and Java, with a specific focus on deploying efficient, scalable solutions.
+
+Key highlights of my recent development work include:
+
+Cortex (Personal Intelligence OS): Built a local-first Retrieval-Augmented Generation (RAG) assistant using Streamlit, LangChain, and ChromaDB. By integrating Ollama, I ensured that data remains private and local—a philosophy that aligns with the growing demand for secure, on-device AI.
+
+Analytica (AI Data Dashboard): Developed a multi-agent dashboard that automates data profiling and visualization. This project utilized local LLM support to provide narrative reporting and safe code execution, demonstrating my ability to handle complex data lifecycles.
+
+Agentic Fraud Investigator: Engineered a machine learning application designed to automate the identification of fraudulent patterns, showcasing my skills in building agentic workflows for real-world problem-solving.
+
+I am particularly inspired by Lenovo’s focus on Smarter Technology for All and your advancements in edge computing and AI-powered PCs. I am eager to bring my expertise in open-source model orchestration and rapid prototyping with Streamlit to a team that is defining the future of intelligent devices.
+
+Thank you for considering my application. I have attached my resume and would welcome the opportunity to discuss how my background in data science and AI development can contribute to Lenovo’s continued innovation.
+
+Sincerely,
+
+[Full Name]

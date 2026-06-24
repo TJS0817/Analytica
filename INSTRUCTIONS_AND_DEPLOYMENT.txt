@@ -1,0 +1,199 @@
+ANALYTICA INSTRUCTIONS AND DEPLOYMENT GUIDE
+==========================================
+
+Project overview
+----------------
+Analytica is a Streamlit dashboard that turns uploaded CSV or Excel files into:
+
+1. A structured dataset profile
+2. Interactive Plotly charts
+3. Business insights
+4. A data story
+5. A manager-ready report with export options
+
+The app uses a local Ollama model for the AI layer. If Ollama is unavailable,
+the app falls back to deterministic profiling, insights, and chart generation.
+
+
+Local setup
+-----------
+1. Open PowerShell in the project folder:
+
+   C:\Projects (Jo)\Analytica
+
+2. Create a Python virtual environment:
+
+   python -m venv .venv
+
+3. Activate the environment:
+
+   .\.venv\Scripts\Activate.ps1
+
+4. Install dependencies:
+
+   pip install -r requirements.txt
+
+5. Create a local environment file:
+
+   Copy .env.example to .env
+
+6. Confirm or update these values in .env:
+
+   OLLAMA_BASE_URL=http://localhost:11434
+   OLLAMA_MODEL=gemma3:4b
+
+
+Ollama setup
+------------
+1. Install Ollama on the machine that will run Analytica.
+
+2. Pull the selected model:
+
+   ollama pull gemma3:4b
+
+3. Start Ollama if it is not already running:
+
+   ollama serve
+
+4. Confirm the model name in the Streamlit sidebar matches the model pulled
+   into Ollama.
+
+
+Running the app locally
+-----------------------
+1. Activate the virtual environment:
+
+   .\.venv\Scripts\Activate.ps1
+
+2. Start Streamlit:
+
+   streamlit run app.py
+
+3. Open the local URL shown by Streamlit.
+
+4. Upload a CSV or Excel file.
+
+5. Choose a dashboard preset and click Run Analytica.
+
+
+Testing and validation
+----------------------
+Run these commands before deployment or after code changes:
+
+1. Syntax check:
+
+   python -m py_compile app.py analytica_engine.py utils.py
+
+2. Unit tests:
+
+   python -m unittest discover -s tests -p "test_*.py"
+
+3. Manual smoke test:
+
+   streamlit run app.py
+
+   Then upload:
+
+   sample_data\sales_sample.csv
+
+   Confirm that:
+   - The data preview loads
+   - Dataset snapshot metrics render
+   - AI insights or fallback insights appear
+   - The data story renders
+   - The manager report renders
+   - Plotly charts render
+   - Profile JSON and generated Plotly code expanders populate
+   - Export buttons are available
+
+
+Deployment notes
+----------------
+Analytica depends on a running Ollama server for AI-generated enrichment.
+Choose the deployment option based on where Ollama will run.
+
+Option A: Local desktop deployment
+----------------------------------
+Use this when the app and Ollama both run on the same computer.
+
+1. Install Python dependencies.
+2. Install Ollama.
+3. Pull the selected Ollama model.
+4. Run:
+
+   streamlit run app.py
+
+5. Keep OLLAMA_BASE_URL set to:
+
+   http://localhost:11434
+
+
+Option B: Internal server deployment
+------------------------------------
+Use this when Streamlit runs on a server and Ollama runs on the same server or
+another reachable internal machine.
+
+1. Install Python and project dependencies on the server.
+2. Install and start Ollama on the server or on a reachable model host.
+3. Set environment variables on the Streamlit server:
+
+   OLLAMA_BASE_URL=http://your-ollama-host:11434
+   OLLAMA_MODEL=gemma3:4b
+
+4. Start Streamlit:
+
+   streamlit run app.py --server.address 0.0.0.0 --server.port 8501
+
+5. Restrict access with your preferred network, firewall, reverse proxy, or
+   authentication layer before exposing the app to users.
+
+
+Option C: Cloud Streamlit-style deployment
+------------------------------------------
+Use this only if the cloud environment can reach an Ollama-compatible endpoint.
+A normal local Ollama service on your laptop will not be reachable from a cloud
+host unless you deliberately expose it through secure networking.
+
+1. Push the repository to your deployment provider.
+2. Configure Python dependencies from requirements.txt.
+3. Set environment variables:
+
+   OLLAMA_BASE_URL=https://your-secure-ollama-endpoint
+   OLLAMA_MODEL=gemma3:4b
+
+4. Deploy with app.py as the Streamlit entry point.
+5. Test with sample_data/sales_sample.csv after deployment.
+
+
+Operational checklist
+---------------------
+Before sharing the app with users:
+
+1. Confirm the chosen Ollama model is pulled and responsive.
+2. Run the unit tests.
+3. Upload the sample CSV and complete one dashboard run.
+4. Confirm PDF and DOCX exports work.
+5. Confirm generated chart code either executes safely or falls back cleanly.
+6. Avoid uploading sensitive data unless the deployment environment is approved
+   for that data.
+7. Keep .env out of source control.
+
+
+Troubleshooting
+---------------
+Problem: The app says Ollama failed.
+Fix: Confirm Ollama is running and the selected model is installed.
+
+Problem: Charts do not render.
+Fix: Check the Generated Plotly Code expander and Execution Error Details. The
+app should automatically try deterministic fallback charts.
+
+Problem: Excel upload fails.
+Fix: Confirm openpyxl is installed through requirements.txt.
+
+Problem: PDF or DOCX export is unavailable.
+Fix: Confirm reportlab and python-docx are installed.
+
+Problem: Tests fail because Python packages are missing.
+Fix: Activate the virtual environment and run pip install -r requirements.txt.
+
